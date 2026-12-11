@@ -1,4 +1,4 @@
-# Agenda de Atividades — Android 1.1
+# Agenda de Atividades — Android 2.0
 
 Aplicativo independente em Java e SQLite. Não é aplicativo oficial nem integra serviços bancários. Uso da marca e de informações profissionais exige autorização da instituição.
 
@@ -30,3 +30,6 @@ O app é local, sem servidor e sem sincronização automática. A versão para c
 
 ## Computador (modo offline)
 Após clonar/baixar o repositório, abra desktop/agenda.html no Chrome ou Edge atual. No Android, exporte um backup .agenda e abra-o no computador usando a senha do arquivo. A versão web mantém uma cópia criptografada em IndexedDB quando o navegador permite; se não permitir, exporte antes de fechar. Para devolver alterações, exporte no navegador e restaure no Android com as senhas solicitadas. Não edite duas cópias simultaneamente: a restauração substitui, não mescla. Não use hospedagem pública para dados profissionais. O navegador usa a janela de impressão para salvar PDF. Não há notificações no desktop.
+
+## Interface Android 2.0 — conceito premium
+Cabeçalho em gradiente verde-petróleo, painel inferior arredondado, dashboard mensal com quatro cartões de status, navegação inferior de cinco itens e menu lateral em tablet, ícones vetoriais próprios, formulários em painel deslizante, calendário mensal/semanal/lista, gráficos reais, prévia A4 paginada, avisos derivados da agenda, perfil e categorias de ajustes. Login com controle de visibilidade da senha e biometria forte opcional (Android 11+, ativada com senha e chave Android Keystore). Mantém a implementação nativa Java com componentes personalizados e a tipografia sans-serif do Android; não usa Compose nem Inter. Mantém applicationId e esquema SQLite anteriores. A interface desktop continua na versão anterior. A aparência precisa de conferência visual em dispositivos físicos; não há garantia de equivalência pixel a pixel com o conceito.
