@@ -53,3 +53,11 @@ jobs:
           target: google_apis
           disable-animations: true
           script: bash scripts/test-android.sh
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node desktop/test.cjs
