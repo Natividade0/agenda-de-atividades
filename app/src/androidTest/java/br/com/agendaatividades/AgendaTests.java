@@ -17,6 +17,8 @@ public class AgendaTests extends Instrumentation {
  Bundle result=new Bundle();Context c=getTargetContext();String filename="agenda-instrumentation-"+UUID.randomUUID()+".db";
  Store s=new Store(c,filename);
  try{
+ for(int y=2024;y<=2030;y++)for(int m=1;m<=12;m++){java.time.YearMonth ym=java.time.YearMonth.of(y,m);List<LocalDate> grid=AgendaCalendar.month(ym);check(grid.size()%7==0&&grid.size()>=28&&grid.size()<=42,"Grade mensal completa");check(grid.indexOf(ym.atDay(1))==ym.atDay(1).getDayOfWeek().getValue()%7,"Primeiro dia na coluna certa");check(grid.stream().filter(Objects::nonNull).count()==ym.lengthOfMonth(),"Todos os dias do mês");for(int d=1;d<=ym.lengthOfMonth();d++)check(grid.contains(ym.atDay(d)),"Dia presente");}
+ List<LocalDate> leap=AgendaCalendar.month(java.time.YearMonth.of(2024,2));check(leap.contains(LocalDate.of(2024,2,29)),"Fevereiro bissexto");List<LocalDate> week=AgendaCalendar.week(LocalDate.of(2027,1,1));check(week.size()==7&&week.get(0).equals(LocalDate.of(2026,12,27))&&week.get(6).equals(LocalDate.of(2027,1,2)),"Semana atravessa virada do ano");
  check(s.pas().size()==8,"Oito PAs");for(int i=0;i<8;i++)check(s.pas().get(i).nome.equals(Store.PAS[i]),"PA inicial "+i);
  check(!s.conta(),"Sem conta padrão");s.senha("teste","SenhaDeTeste!123",true);check(s.autentica("teste","SenhaDeTeste!123"),"Login válido");check(!s.autentica("teste","errada"),"Login inválido");
  String today=Store.hoje(),yesterday=LocalDate.parse(today).minusDays(1).toString(),tomorrow=LocalDate.parse(today).plusDays(1).toString();
