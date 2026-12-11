@@ -13,7 +13,8 @@ final class Store extends SQLiteOpenHelper {
  static final ZoneId ZONE=ZoneId.of("America/Sao_Paulo");
  static final String[] PAS={"Matriz","Guariba","Jaboticabal","Pradópolis","Dumont","Taquaritinga","Matão","Lençóis Paulista"};
  static final String[] STATUS={"Pendente","Em andamento","Concluída","Atrasada"};
- Store(Context c){super(c,"agenda.db",null,1);}
+ Store(Context c){this(c,"agenda.db");}
+ Store(Context c,String name){super(c,name,null,1);}
  public void onConfigure(SQLiteDatabase d){d.setForeignKeyConstraintsEnabled(true);}
  public void onCreate(SQLiteDatabase d){
  d.execSQL("CREATE TABLE conta(id INTEGER PRIMARY KEY CHECK(id=1), usuario TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL)");

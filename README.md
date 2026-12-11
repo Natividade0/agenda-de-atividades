@@ -1,13 +1,29 @@
-# Agenda de Atividades — Android
+# Agenda de Atividades — Android 1.1
 
-Aplicativo nativo em Java e SQLite, com calendário, oito PAs, conta local individual, pesquisa, status, histórico, indicadores, PDF A4, impressão e lembretes Android. Temas claro e escuro inspirados no Sicoob Pro e imagens de marca fornecidas pelo solicitante. Projeto independente, não oficial; utilize a marca e os dados apenas com autorização da instituição.
+Aplicativo independente em Java e SQLite. Não é aplicativo oficial nem integra serviços bancários. Uso da marca e de informações profissionais exige autorização da instituição.
 
-## Code on the Go
-Clone https://github.com/Natividade0/agenda-de-atividades.git (branch main), abra a pasta raiz que contém settings.gradle, sincronize e use Run. Configuração: AGP 9.3.1, Gradle 9.6.1, Java 17, SDK 35. O IDE fornece o Gradle; não foi incluído o JAR do wrapper. No computador, com Gradle instalado, execute gradle :app:assembleDebug.
-A aba Actions contém a configuração de compilação; consulte o resultado real antes de instalar. 
+## Atualizar no Code on the Go
 
-## Uso e limitações
-Na primeira abertura, configure a única conta local (senha de pelo menos 12 caracteres); não há cadastro público. O banco SQLite fica no armazenamento privado do aplicativo, não no GitHub. A senha usa PBKDF2 com salt; o banco não tem criptografia adicional. Não há sincronização entre aparelhos nem versão web nesta versão nativa. Limpar dados/desinstalar remove as informações; ainda não há backup integrado. Não use dados internos reais sem autorização e revisão de segurança. Notificações locais requerem permissão e podem atrasar devido ao Android; impressão depende de serviço de impressão. Exportação usa seletor de arquivos; documentos exportados são responsabilidade do usuário.
+Abra o terminal na raiz do projeto:
+```sh
+git pull --ff-only origin main
+```
+Depois sincronize o Gradle e execute o app. Não desinstale nem limpe dados para atualizar. A atualização só preserva dados se a nova instalação tiver o mesmo applicationId e a mesma assinatura do APK anterior.
 
-## Validação
-O código ainda exige compilação e testes reais no Android. Não há confirmação de homologação, entrega de notificações, impressão física, responsividade ou funcionamento integral. A versão PWA anterior não está publicada neste repositório.
+## Recursos
+- Calendário mensal, oito PAs, CRUD de atividades, duplicação, reagendamento, histórico, pesquisa e produtividade.
+- Novo layout: barra de navegação inferior em celulares, menu lateral em tablets, resumo diário, tema claro/escuro, marca a partir das imagens fornecidas.
+- Backup AES-256-GCM autenticado com senha independente, PBKDF2-SHA256 (600 mil iterações), sal aleatório e nonce aleatório. Exporta PAs, tarefas, histórico (inclusive excluídos logicamente); não exporta conta ou preferências. Importação requer senha da conta e do arquivo e substitui estes três conjuntos de dados em uma transação. Faça backup antes de restaurar. Não há recuperação da senha do arquivo.
+- Bloqueio de captura de tela e de visualização recente via FLAG_SECURE. Solicita novo login ao voltar após cinco minutos em segundo plano (exceto seletor de arquivo). O banco local continua SQLite sem criptografia adicional.
+- PDF A4 e compartilhamento pelo Android; impressão requer serviço de impressão.
+- Lembretes locais sujeitos a permissão e limitações de bateria.
+
+## Construção
+JDK 17, SDK Android 35, AGP 9.3.1, Gradle 9.6.1, Android 8+. IDE fornece o Gradle; wrapper JAR não incluído.
+```sh
+gradle :app:assembleDebug
+```
+Aba Actions: compilação e testes de instrumentação em emulador. O resultado deve ser consultado para cada commit; não equivale a homologação de produção. APK debug não é uma distribuição final assinada com chave de produção.
+
+## Limitações
+O app é local, sem servidor, sem sincronização automática e sem versão web conectada. Backup é transferência manual, não sincronização; não mescla mudanças de aparelhos. Não armazene bancos, chaves ou dados reais no GitHub público. A origem das imagens é o material enviado pelo solicitante, com resolução e nitidez melhoradas; não é um arquivo vetorial oficial. Testes físicos de tablet, impressão, notificações e homologação de segurança ainda necessários.
