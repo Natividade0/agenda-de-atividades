@@ -14,7 +14,8 @@ final class Reports {
  static final DateTimeFormatter DATE=DateTimeFormatter.ofPattern("dd/MM/yyyy");
  static String date(String s){return LocalDate.parse(s).format(DATE);}
  static byte[] make(List<Store.T> list,String pa,String from,String to){
-   try(PdfDocument d=new PdfDocument();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+   PdfDocument d=new PdfDocument();
+   try(ByteArrayOutputStream out=new ByteArrayOutputStream()){
       Writer w=new Writer(d);
       w.start();w.line("RELATÓRIO DE ATIVIDADES",20,BRAND,true);w.lines("PA: "+pa,11,INK,false);w.line("Período: "+date(from)+" a "+date(to),11,INK,false);w.space(15);
       String last="";
@@ -34,7 +35,7 @@ final class Reports {
       for(int i=0;i<4;i++)w.line(Store.STATUS[i]+": "+totals[i],11,INK,false);
       w.ensure(65);w.space(32);w.line("_______________________________________",11,INK,false);w.line("Assinatura / conferência",10,INK,false);
       w.finish();d.writeTo(out);return out.toByteArray();
-   }catch(IOException e){throw new IllegalArgumentException("Falha ao gerar PDF.");}
+   }catch(IOException e){throw new IllegalArgumentException("Falha ao gerar PDF.");}finally{d.close();}
  }
  static final class Writer{
    final PdfDocument d;PdfDocument.Page page;Canvas c;Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);int number=0;float y;
@@ -43,7 +44,7 @@ final class Reports {
    void finish(){if(page==null)return;set(9,INK,false);c.drawText("Página "+number,W-M-55,H-22,p);d.finishPage(page);page=null;}
    void ensure(float n){if(y+n>H-M-15){finish();start();}}
    void set(int size,int color,boolean bold){p.setColor(color);p.setTextSize(size);p.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));}
-   List<String> wrap(String s,int size,boolean bold){set(size,INK,bold);List<String> out=new ArrayList<>();for(String paragraph:s.split("\\n",-1)){String remain=paragraph;while(!remain.isEmpty()){int n=p.breakText(remain,true,W-2*M,null);if(n<=0)n=1;if(n<remain.length()){int space=remain.lastIndexOf(' ',n-1);if(space>0)n=space;}out.add(remain.substring(0,n));remain=remain.substring(n).stripLeading();}if(paragraph.isEmpty())out.add("");}return out;}
+   List<String> wrap(String s,int size,boolean bold){set(size,INK,bold);List<String> out=new ArrayList<>();for(String paragraph:s.split("\\n",-1)){String remain=paragraph;while(!remain.isEmpty()){int n=p.breakText(remain,true,W-2*M,null);if(n<=0)n=1;if(n<remain.length()){int space=remain.lastIndexOf(' ',n-1);if(space>0)n=space;}out.add(remain.substring(0,n));remain=remain.substring(n).trim();}if(paragraph.isEmpty())out.add("");}return out;}
    void line(String s,int size,int color,boolean bold){ensure(size+5);set(size,color,bold);y+=size;c.drawText(s,M,y,p);y+=5;}
    void lines(String s,int size,int color,boolean bold){for(String l:wrap(s,size,bold))line(l,size,color,bold);}
    void space(int n){y+=n;}
