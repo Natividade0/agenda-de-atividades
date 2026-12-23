@@ -1,3 +1,15 @@
+# Sicoob PRO • Organizador web
+
+Após atualizar e executar o projeto Android, abra **Sicoob PRO** na lista de aplicativos. O mesmo APK inclui a Agenda anterior. O organizador abre diretamente nos oito PAs, sem login ou integração com os dados da Agenda. Use um dispositivo com acesso controlado e autorização institucional. Projeto independente.
+
+Para usar no computador, execute `python3 -m http.server 8123 --bind 127.0.0.1 --directory web` na raiz e abra http://127.0.0.1:8123 em um navegador atualizado. Também é possível servir a pasta web por HTTPS em ambiente interno autorizado.
+
+Cada PA tem sua lista e uma folha. A escrita aceita dedo ou caneta, inclusive pressão quando disponível. Aguarde “Salvo” antes de encerrar. O IndexedDB guarda tudo localmente por origem, perfil e dispositivo. Use uma aba por vez. Não há sincronização nem backup remoto. Desinstalar, limpar armazenamento ou perder o dispositivo pode apagar os dados. A limpeza da folha pode ser desfeita e não é uma exclusão segura.
+
+Para testar com o servidor ativo, instale Playwright para Python e Chromium (`python -m pip install playwright` e `python -m playwright install chromium`) e rode `python scripts/test-pro.py`.
+
+---
+
 # Agenda de Atividades — Android 2.0
 
 Aplicativo independente em Java e SQLite. Não é aplicativo oficial nem integra serviços bancários. Uso da marca e de informações profissionais exige autorização da instituição.
