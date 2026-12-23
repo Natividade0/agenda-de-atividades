@@ -201,7 +201,7 @@ function openPA(name){
  pa=name;$('name').textContent=name;
  $('home').hidden=true;$('inside').hidden=false;
  $('bookTab').disabled=true;
- historyInk=[];future=[];
+ historyInk=[];future=[];erase=false;
  tab(false);renderTasks();$('tasks').scrollTop=0;
  const read=db.transaction('ink').objectStore('ink').getAll(IDBKeyRange.bound([pa,0],[pa,Infinity]));
  read.onerror=storageError;
@@ -354,7 +354,8 @@ function point(e){
  if(last&&Math.hypot(last[0]-x,last[1]-y)*scale<.32)return;
  const pressure=e.pointerType==='pen'&&e.pressure>0&&!s.erase ? .4+1.2*e.pressure:1;
  const width=s.size*pressure;
- s.width=Math.max(s.width,x+width);s.height=Math.max(s.height,y+width);
+ s.width=Math.max(s.width,Math.min(x+width,rect.width/scale));
+ s.height=Math.max(s.height,Math.min(y+width,rect.height/scale));
  p.push([x,y,last ? .6*last[2]+.4*width:width]);
  segment(p,p.length-1);
 }
